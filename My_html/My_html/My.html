@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Mabanda NMb New Era Stationery | Mabanda NMb</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9edf2 100%);
+            color: #1a2a3a;
+            line-height: 1.6;
+        }
+
+        /* Header/Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0b2b3b 0%, #1a4a5f 100%);
+            color: white;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            border-bottom-left-radius: 2rem;
+            border-bottom-right-radius: 2rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero h1 span {
+            color: #ffd966;
+            display: inline-block;
+        }
+
+        .hero .tagline {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+        }
+
+        .hero .slogan {
+            background: #ff9800;
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: bold;
+            margin-top: 1rem;
+            font-size: 1rem;
+            color: #1e2a32;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1300px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Cards grid */
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.8rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s;
+            text-align: center;
+            border-bottom: 4px solid #ff9800;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+
+        .card h3 {
+            color: #0b3b4f;
+            margin-bottom: 0.8rem;
+            font-size: 1.5rem;
+        }
+
+        .card p {
+            color: #4a5568;
+            font-size: 0.95rem;
+        }
+
+        .icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        /* Info sections */
+        .info-row {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .info-row h2 {
+            color: #0b3b4f;
+            border-left: 5px solid #ff9800;
+            padding-left: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: space-between;
+        }
+
+        .contact-item {
+            flex: 1;
+            background: #f9fafc;
+            padding: 1rem;
+            border-radius: 1rem;
+            text-align: center;
+        }
+
+        /* Form styling */
+        .form-card {
+            background: white;
+            border-radius: 1.8rem;
+            padding: 2rem;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.1);
+            margin: 2rem 0;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.4rem;
+            color: #1e3a4d;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.9rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 1rem;
+            font-size: 1rem;
+            transition: 0.2s;
+            background: #fefefe;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #ff9800;
+            box-shadow: 0 0 0 3px rgba(255,152,0,0.2);
+        }
+
+        button {
+            background: #ff9800;
+            color: #1e2a32;
+            border: none;
+            padding: 0.9rem 2rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 2rem;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s, transform 0.1s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        button:hover {
+            background: #e68900;
+            transform: scale(1.01);
+        }
+
+        .response-msg {
+            margin-top: 1rem;
+            padding: 0.8rem;
+            border-radius: 1rem;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+
+        .success {
+            background: #d1fae5;
+            color: #065f46;
+            border-left: 5px solid #10b981;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+            border-left: 5px solid #ef4444;
+        }
+
+        footer {
+            background: #0b2b3b;
+            color: #cbd5e6;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top-left-radius: 2rem;
+            border-top-right-radius: 2rem;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25D366;
+            color: white;
+            border-radius: 50px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 999;
+        }
+
+        @media (max-width: 700px) {
+            .hero h1 { font-size: 1.8rem; }
+            .form-card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <h1>📚 <span>MABANDA NMb NEW ERA</span> STATIONERY</h1>
+    <p class="tagline">MABANDA NMB • Student Services Hub</p>
+    <div class="slogan"> HATUBABAISHI !! </div>
+    <p style="margin-top: 12px;">Kwa vifaa bora vya wanafunzi & walimu – Karibu Tukuhudumie</p>
+</div>
+
+<div class="container">
+    <!-- Huduma zetu -->
+    <div class="services">
+        <div class="card"><div class="icon">📘</div><h3>HESLB</h3><p>Online application support & mwongozo wa mikopo</p></div>
+        <div class="card"><div class="icon">📅</div><h3>Schemes of Work</h3><p>Mipango ya kufundisha kwa madarasa yote</p></div>
+        <div class="card"><div class="icon">📝</div><h3>Lesson Notes</h3><p>Maelezo kamili ya masomo kwa walimu na wanafunzi</p></div>
+        <div class="card"><div class="icon">📓</div><h3>Log Books</h3><p>Vitabu vya kumbukumbu vya shule / ufundishaji</p></div>
+        <div class="card"><div class="icon">🏋️</div><h3>Fitness Exams</h3><p>Mitihani ya mazoezi na majibu</p></div>
+        <div class="card"><div class="icon">🎓</div><h3>Academic Resources</h3><p>Lesson plans, past papers & more</p></div>
+    </div>
+
+    <!-- Taarifa za ofisi & mawasiliano -->
+    <div class="info-row">
+        <h2> Mahali Tulipo</h2>
+        <p><strong>Morogoro Municipal:</strong> Bigwa Kisiwani & Misongeni (karibu na Mabanda NMB)</p>
+        <div style="margin-top: 1rem; background: #f4f1ea; padding: 0.8rem; border-radius: 1rem;">
+            <span>🏢 Anwani rasmi: Bigwa Kisiwani, Misongeni, Morogoro – Tanzania</span>
+        </div>
+    </div>
+
+    <div class="info-row">
+        <h2>📞 Wasiliana Nasi Moja kwa Moja</h2>
+        <div class="contact-details">
+            <div class="contact-item"><strong>📱 Simu / WhatsApp</strong><br>+255 769 384 883</div>
+            <div class="contact-item"><strong>✉️ Barua pepe</strong><br>newerastationery@gmail.com</div>
+            <div class="contact-item"><strong>🕘 Saa za kazi</strong><br>Jumatatu – Jumamosi: 7:00am – 8:00pm</div>
+        </div>
+    </div>
+
+    <!-- FOMU YA WATEJA - Anatoa taarifa, wewe unapokea kwa WhatsApp na Email -->
+    <div class="form-card">
+        <h2 style="color:#0b3b4f; margin-bottom: 1rem;">📝 Tuma Ombi au Ujumbe</h2>
+        <p style="margin-bottom: 1.2rem;">Jaza fomu hapa, nasi tutakujibu haraka. Taarifa yako itafika kwetu kwa <strong>WhatsApp & Email</strong> mara moja.</p>
+        
+        <form id="customerForm">
+            <div class="form-group">
+                <label>Jina lako kamili *</label>
+                <input type="text" id="fullname" placeholder="Mfano: Asha Juma" required>
+            </div>
+            <div class="form-group">
+                <label>Namba ya simu (WhatsApp) *</label>
+                <input type="tel" id="phone" placeholder="+255 7XX XXX XXX" required>
+            </div>
+            <div class="form-group">
+                <label>Unahitaji huduma gani? *</label>
+                <select id="service">
+                    <option value="Lesson Notes">Lesson Notes</option>
+                    <option value="Schemes of Work">Schemes of Work</option>
+                    <option value="Log Book">Log Book</option>
+                    <option value="Fitness Exams">Fitness Exams</option>
+                    <option value="HESLB Application">HESLB Application</option>
+                    <option value="Lesson Plan">Lesson Plan</option>
+                    <option value="Birth Certificate application">Birth Certificate application</option>
+                    <option value="Death Certificate application">Death Certificate application</option>
+                    <option value="Certificate Verification">Certificate Verification</option>
+                    <option value="Nyingine (Taja kwenye ujumbe)">Nyingine (Taja kwenye ujumbe)</option>
+                    <option value="TIN Application">TIN Application</option>
+                    <option value="Maombi ya TANESCO"> Maombi ya TANESCO</option>
+                    <option value="Leseni ya Bishara">Leseni ya Biashara</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Ujumbe au maelezo ya ziada</label>
+                <textarea rows="4" id="message" placeholder="Taja darasa, somo, au kitu chochote unachohitaji..."></textarea>
+            </div>
+            <button type="submit" id="submitBtn"> Tuma Ujumbe → Tutaupokea kwa WhatsApp na Email</button>
+            <div id="formResponse" class="response-msg"></div>
+        </form>
+        <p style="font-size: 0.8rem; margin-top: 1rem; text-align: center;">✓ First come, First Served <strong>Mabanda NMb New Era Stationery</strong>
+</div>
+
+<footer>
+    <p>© 2026 Mabanda NMb New Era Stationery – Mabanda NMb | Bigwa Kisiwani & Misongeni, Morogoro</p>
+    <p>Huduma za kujifunzia, vifaa vya shule, usaidizi wa HESLB na mitihani.</p>
+    <p style="margin-top: 10px;">✉️ newerastationery@gmail.com | ☎ +255 769 384 883</p>
+</footer>
+
+<a href="https://wa.me/255769384883?text=Hujambo%2C%20nataka%20kupata%20mausaidi%20kuhusu%20vifaa%20vya%20shule" class="whatsapp-float" target="_blank">
+    💬 Whatsapp Sasa
+</a>
+
+<script>
+
+    const OWNER_WHATSAPP = "255769384883";   
+    const OWNER_EMAIL = "newerastationery@gmail.com";
+    
+    
+    document.getElementById("customerForm").addEventListener("submit", async function(e) {
+        e.preventDefault();
+        const submitBtn = document.getElementById("submitBtn");
+        const responseDiv = document.getElementById("formResponse");
+        
+        const fullname = document.getElementById("fullname").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        const service = document.getElementById("service").value;
+        const messageExtra = document.getElementById("message").value.trim();
+        
+        if(!fullname || !phone) {
+            showMessage("Tafadhali jaza jina na namba ya simu.", "error");
+            return;
+        }
+        
+        const customMessage = `📘 *New Era Stationery* - Ujumbe mpya kutoka kwa mteja:
+👤 Jina: ${fullname}
+📞 Simu: ${phone}
+📚 Huduma: ${service}
+💬 Ujumbe: ${messageExtra || "Hakuna maelezo ya ziada"}
+📍 Tarehe: ${new Date().toLocaleString("sw-TZ")}
+`;
+
+        const emailFormData = new FormData();
+        emailFormData.append("name", fullname);
+        emailFormData.append("phone", phone);
+        emailFormData.append("service", service);
+        emailFormData.append("message", customMessage);
+        emailFormData.append("_replyto", phone);
+        emailFormData.append("_subject", `📢 Ujumbe kutoka ${fullname} - Mabanada NMb New Era Stationery`);
+        emailFormData.append("_email", OWNER_EMAIL);
+        
+        try {
+
+            await fetch("https://formsubmit.co/ajax/" + OWNER_EMAIL, {
+                method: "POST",
+                body: emailFormData
+            });
+        } catch(emailErr) {
+            console.log("Email sending error (but we will still handle whatsapp)");
+        }
+        
+        // Fungua WhatsApp kwa mteja ili amtumie ujumbe kwa OWNER (kwako)
+        const whatsappLink = `https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(customMessage)}`;
+        window.open(whatsappLink, "_blank");
+        
+        // Onyesha ujumbe wa mafanikio
+        showMessage("✅ Imetumwa! Utaelekezwa kwenye WhatsApp kutuma ujumbe. Na email imetumwa kwetu. Asante!", "success");
+        
+        // Futa baadhi ya sehemu (hiari)
+        document.getElementById("fullname").value = "";
+        document.getElementById("phone").value = "";
+        document.getElementById("message").value = "";
+        setTimeout(() => {
+            responseDiv.style.display = "none";
+        }, 8000);
+    });
+    
+    function showMessage(msg, type) {
+        const responseDiv = document.getElementById("formResponse");
+        responseDiv.textContent = msg;
+        responseDiv.className = `response-msg ${type}`;
+        responseDiv.style.display = "block";
+        setTimeout(() => {
+            if(responseDiv.style.display === "block") responseDiv.style.display = "none";
+        }, 7000);
+    }
+</script>
+
+</body>
+</html>
+<script scr="https://unpkg.com/@stackblitz/sdk/bundles/sdk.umd.js"></script>
+<script>
+    stackBlitzSDK.openProject({
+        file:{
+            'index.html': '<!DOCTYPE html>...',
+            'style.css':'/*CSS' Mabanda NMb New Era Stationery*/',
+            'script.js': '// javascript Mabanda NMb New Era Stationery
+        },
+        template: 'javascript',
+        title: 'Mabanda NMb'
+    })
+</script>
